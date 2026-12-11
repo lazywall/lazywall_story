@@ -163,7 +163,7 @@ const SEASONS = [
     {t:'Back to the Cradle', th:'s1e8', rel:'2026-12-10T18:00:00+01:00', place:{en:'Tangier · July 2007',fr:'Tanger · juillet 2007'}, syn:{en:'Nuits de la Méditerranée, 5,000 people as we remember it, and a night that changes the direction of Lazywall.',fr:"Nuits de la Méditerranée, 5 000 personnes telles qu'on s'en souvient, et une soirée qui change la direction de Lazywall."}}
    ]},
   {n:2, soon:true, name:{en:'Morocco', fr:'Morocco'}, years:'2007 – 2012', img:'s2', pos:'50% 50%', rpos:'50% 50%',
-   blurb:{en:"The band comes home to Morocco.", fr:"Le groupe rentre au Maroc."}, eps:[]}
+   blurb:{en:"The band comes home to Morocco.", fr:"Le groupe rentre au Maroc."}, eps:Array.from({length:10},()=>({t:'',soon:true,place:{en:'',fr:''},syn:{en:'',fr:''}}))}
 ];
 /* YouTube links: put the full URL (watch, youtu.be or shorts) or just the video id, in the order of the episodes. */
 const YT = {
@@ -223,13 +223,13 @@ function renderHero(){
 }
 function renderRow(){
   const s = SEASONS[cur];
-  $('rh').textContent = s.soon ? '' : UI[lang].episodes;
-  if(s.soon){ $('row').innerHTML = ''; return; }
+  $('rh').textContent = UI[lang].episodes;
   $('row').innerHTML = s.eps.map((e,i)=>{
     const out = isOut(e);
     const art = (e.soon||!IMG[e.th])
       ? `<div class="thumb soon"><span class="badge">EP ${pad(i+1)}</span><span class="big">${pad(i+1)}</span><span class="lab">${whenShort(e)}</span></div>`
       : `<div class="thumb${out?'':' locked'}"><span class="badge">EP ${pad(i+1)}</span><img src="${IMG[e.th]}" alt="" loading="lazy">${out?'':`<span class="lab">${whenShort(e)}</span>`}</div>`;
+    if(e.soon) return `<div class="card">${art}<span class="t">${UI[lang].ep} ${i+1}</span></div>`;
     return `<button type="button" class="card" data-e="${i}">${art}<span class="t">${esc(e.t)}</span><span class="p">${esc(tr(e.place))}</span></button>`;
   }).join('');
 }
